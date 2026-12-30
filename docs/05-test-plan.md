@@ -7,11 +7,12 @@
 | ユニットテスト | タイトルの検証規則 | JUnit 5 | 7 |
 | DBを使うテスト | `TodoService` のDB操作 | JUnit 5、EclipseLink、H2 | 4 |
 | E2Eテスト | 画面からDBまでの一連の動作 | `e2e`、Chromium | 10 |
+| APIテスト | 画面からは起きないリクエストへのエラー応答 | `e2e` の `request` | 4 |
 | AIテスト（試用） | 文章の指示での操作と判定 | `e2e`、Ollama | 3 |
 
 - 細かい条件の組み合わせはJUnitで、利用者の操作はE2Eテストで確かめます。
 - E2EテストはビルドしたJARをそのまま起動して行います。
-- REST APIだけを直接確かめるテストはありません。
+- APIテストもE2Eテストと同じ `npm test` で、ビルドしたJARに対して行います。
 - AIテストは結果が揺れるため、品質の判定には使いません。`npm test` にも含めません。
 
 ## E2Eテストの決まり
@@ -47,6 +48,7 @@
 - `todo-app/src/test/java/com/example/todo/TodoTest.java`
 - `todo-app/src/test/java/com/example/todo/TodoServiceTest.java`
 - `e2e-tests/tests/todo.e2e.ts`
+- `e2e-tests/tests/todo-api.e2e.ts`（APIテスト。受け入れ条件ではなく [API仕様](03-api.yaml) の400と404に対応）
 
 ## 最後に確認した結果
 
@@ -54,6 +56,7 @@
 
 - JUnit: 11件成功
 - E2E: 10件成功
+- API: 4件成功（JDK 21では未実行）
 - AIテスト: 3件成功（安定度は [ADR 0005](adr/0005-local-model-for-ai-tests.md)）
 
 ### カバレッジ
@@ -63,11 +66,11 @@ JaCoCo 0.8.14でJavaのコードを測定。目標は80%以上。
 | 対象 | 行 | 分岐 |
 | --- | --- | --- |
 | JUnitのみ | 63.0%（34/54） | 50.0%（8/16） |
-| JUnitとE2Eの合算 | **96.3%（52/54）** | **75.0%（12/16）** |
+| JUnit、E2E、APIの合算 | **100%（54/54）** | **100%（16/16）** |
 
-- 目標を行と分岐のどちらで判定するかは決めていない。合算の場合、行は達成、分岐は未達。
-- JUnitのみの値が低いのは、REST APIの層をE2Eテストだけで確かめているため。
-- 通っていない処理は `TodoResource` にある。本文のないリクエスト、`completed` の指定漏れ、存在しないTODOの削除（[T-17](04-tasks.md)）。
+- 合算では、行も分岐も目標を達成している。
+- JUnitのみの値が低いのは、REST APIの層をE2EテストとAPIテストだけで確かめているため。
+- 100%でも不具合がないとは限らない。本文が空、または壊れたJSONだと500を返す問題は、アプリのコードに届く前に起きるため、この数値には表れない（[T-19](04-tasks.md)）。
 - 画面の `app.js` は測定していない。
 
 テストの実行方法と測り方は [06-operations.md](06-operations.md) を参照してください。
