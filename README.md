@@ -51,5 +51,5 @@ java -jar todo-app/target/todo-app.jar
 - `e2e` の匿名テレメトリは、npm scripts の `E2E_TELEMETRY_DISABLED=1` で無効にしています。
   `npx e2e` を直接使うときは、同じ環境変数を付けてください。
 - 実行結果とアプリのログは `e2e-tests/.e2e/` に出力されます。
-- AI に自然言語で操作させる `agent.act()` は使っていません。使うにはモデルの設定が必要で、
-  画面の内容がモデルの提供元に送信されます。詳細は `e2e-tests/node_modules/e2e/docs/agent-steps.mdx` にあります。
+- AI に自然言語で操作させるテストは `npm run test:ai` で実行します。PC 内の Ollama を使い、画面の内容は外部に送りません。
+  準備は [e2e入門の8章](docs/e2e-guide.md#8-aiに任せる書き方) を参照してください。

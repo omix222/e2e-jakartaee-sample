@@ -26,6 +26,7 @@ TODOアプリと、`e2e` によるE2Eテストの文書です。
 - [0002: H2インメモリDBとSEQUENCE採番を使う](adr/0002-h2-in-memory-and-sequence.md)
 - [0003: E2Eテストに`e2e`を使う](adr/0003-e2e-test-tool.md)
 - [0004: E2Eテスト用のJDKを設定側で選ぶ](adr/0004-select-jdk-in-e2e-config.md)
+- [0005: AIテストにはPC内のモデルを使う](adr/0005-local-model-for-ai-tests.md)
 
 ## 変更の進め方
 

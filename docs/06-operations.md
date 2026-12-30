@@ -68,6 +68,7 @@ JUnitとE2Eテストの記録を `todo-app/target/jacoco.exec` にため、合�
 | `UnsupportedClassVersionError` | JDK 21より古いJDKで起動した | 上の手順で `JAVA_HOME` を設定する |
 | `JDK 21 以上が必要です` | `JAVA_HOME` にもSDKMANにも対象のJDKがない | JDK 21以上を入れて `JAVA_HOME` を設定する |
 | `APP_ALREADY_RUNNING` | 9080番ポートでアプリが動いている | そのアプリを止める |
+| `MODEL_PROVIDER_FAILED`（`npm run test:ai`） | Ollamaが起動していない、またはモデルを作っていない | Ollamaを起動し、[e2e入門の8章](e2e-guide.md#8-aiに任せる書き方)の準備をする |
 | `APP_UNREACHABLE` | JARがない、または起動に失敗した | ビルドして `app.log` を見る |
 | 直したコードがテストに反映されない | 古いJARを使っている | `mvn clean package` を実行する |
 

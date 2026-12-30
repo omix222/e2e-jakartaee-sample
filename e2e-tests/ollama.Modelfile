@@ -1,0 +1,4 @@
+FROM qwen3-vl:4b-instruct
+# 画面の情報と操作の履歴が入りきるよう、既定より長くする
+PARAMETER num_ctx 16384
+PARAMETER temperature 0
