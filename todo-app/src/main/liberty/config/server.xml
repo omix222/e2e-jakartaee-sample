@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="TODO app">
+  <featureManager>
+    <feature>restfulWS-3.1</feature>
+    <feature>jsonb-3.0</feature>
+    <feature>cdi-4.0</feature>
+    <feature>persistence-3.1</feature>
+    <feature>jdbc-4.2</feature>
+  </featureManager>
+
+  <variable name="http.port" defaultValue="9080"/>
+  <httpEndpoint id="defaultHttpEndpoint" host="localhost" httpPort="${http.port}" httpsPort="-1"/>
+
+  <library id="h2Library">
+    <fileset dir="${server.config.dir}/jdbc" includes="h2-*.jar"/>
+  </library>
+
+  <!-- インメモリ DB のため、サーバーを再起動するとデータは消える -->
+  <dataSource id="todoDataSource" jndiName="jdbc/todo" type="javax.sql.DataSource">
+    <jdbcDriver libraryRef="h2Library" javax.sql.DataSource="org.h2.jdbcx.JdbcDataSource"/>
+    <properties URL="jdbc:h2:mem:todo;DB_CLOSE_DELAY=-1" user="sa"/>
+  </dataSource>
+
+  <webApplication location="todo-app.war" contextRoot="/"/>
+</server>

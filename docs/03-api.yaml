@@ -1,0 +1,127 @@
+openapi: 3.1.0
+info:
+  title: TODO API
+  version: 1.0.0
+  description: |
+    実装（TodoResource.java）から書き起こした仕様。
+    不正なJSONや数値でないIDなど、フレームワークが返すエラーは未確認のため記載していない。
+servers:
+  - url: http://localhost:9080/api
+paths:
+  /todos:
+    get:
+      summary: 一覧を登録順に取得する
+      operationId: listTodos
+      responses:
+        '200':
+          description: TODOの一覧。0件なら空の配列
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Todo'
+    post:
+      summary: 追加する
+      operationId: addTodo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRequest'
+            example:
+              title: 牛乳を買う
+      responses:
+        '201':
+          description: 追加したTODO。Locationヘッダーは設定していない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          $ref: '#/components/responses/InvalidInput'
+  /todos/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    put:
+      summary: 完了状態を変更する
+      operationId: updateTodo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRequest'
+            example:
+              completed: true
+      responses:
+        '200':
+          description: 変更後のTODO
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          $ref: '#/components/responses/InvalidInput'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: 削除する
+      operationId: deleteTodo
+      responses:
+        '204':
+          description: 削除した
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  responses:
+    InvalidInput:
+      description: 入力に誤りがある
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: タイトルを入力してください
+    NotFound:
+      description: 対象のTODOがない。本文の形式は定めない
+  schemas:
+    Todo:
+      type: object
+      required: [id, title, completed]
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        completed:
+          type: boolean
+    CreateRequest:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          description: 前後の空白を除いて1〜100文字
+    UpdateRequest:
+      type: object
+      required: [completed]
+      properties:
+        completed:
+          type: boolean
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: 画面にそのまま表示できるメッセージ

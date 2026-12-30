@@ -1,0 +1,8 @@
+target/
+node_modules/
+.e2e/
+.env
+.env.*
+.DS_Store
+# VSCode の Java 移行支援拡張が生成するファイル
+.github/modernize/
