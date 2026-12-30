@@ -153,4 +153,20 @@ describe('TODOアプリ', () => {
     await expect(screen.getByLabel('新しいTODO')).toBeFocused();
     expect(await inertParts()).toEqual([]);
   });
+
+  test('一覧の再取得にも失敗したら、先に起きたエラーを表示する', async ({ browser, screen }) => {
+    await browser.route({ method: 'GET', url: '**/api/todos' }, (route) =>
+      route.fulfill({ status: 500 }),
+    );
+    const title = screen.getByLabel('新しいTODO');
+
+    await screen.getByRole('button', '追加').tap();
+    await expect(title).toBeFocused(); // 再取得の失敗まで終わるのを待つ
+    await expect(screen.getByRole('alert')).toHaveText('タイトルを入力してください');
+
+    // 登録に成功し、再取得だけが失敗した場合は、そのエラーを表示する
+    await title.fill('掃除をする');
+    await screen.getByRole('button', '追加').tap();
+    await expect(screen.getByRole('alert')).toHaveText('通信に失敗しました（500）');
+  });
 });

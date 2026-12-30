@@ -45,7 +45,7 @@ npm test
  ✓ target "chromium" command at http://localhost:9080/api/todos ready 11.80s
    ✓ |chromium| tests/todo.e2e.ts > TODOアプリ > TODOを追加すると一覧に表示され、入力欄が空になる 1.23s
    ...
-      Tests  16 passed (16)
+      Tests  17 passed (17)
 ```
 
 1行目は、アプリが起動したことを示します。その下が各テストの結果です。`✓` は成功、`×` は失敗です。

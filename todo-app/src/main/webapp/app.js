@@ -69,13 +69,15 @@ async function refresh() {
   list.replaceChildren(...todos.map(createItem));
 }
 
-/** 成功したら true を返す。失敗したらエラーを表示して false を返す。 */
+/** 成功したら true を返す。失敗したら false を返し、先に起きたエラーがなければ表示する。 */
 async function attempt(action) {
   try {
     await action();
     return true;
   } catch (error) {
-    showError(error.message);
+    if (!errorMessage.textContent) {
+      showError(error.message);
+    }
     return false;
   }
 }
