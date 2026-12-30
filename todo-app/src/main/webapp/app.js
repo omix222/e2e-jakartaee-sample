@@ -1,6 +1,7 @@
 const API_URL = 'api/todos';
 
-const main = document.querySelector('main');
+// 処理中に操作を止める範囲。エラー欄と件数は、処理中も読み上げられるよう含めない
+const addControls = document.querySelector('#add-form .row');
 const form = document.querySelector('#add-form');
 const titleInput = document.querySelector('#title');
 const errorMessage = document.querySelector('#error');
@@ -17,6 +18,11 @@ async function request(path = '', options = {}) {
     throw new Error(body.error ?? `通信に失敗しました（${response.status}）`);
   }
   return response.status === 204 ? null : response.json();
+}
+
+function setBusy(busy) {
+  addControls.inert = busy;
+  list.inert = busy;
 }
 
 function showError(message) {
@@ -77,10 +83,10 @@ async function attempt(action) {
 /** 操作の成否にかかわらず一覧を再取得し、操作が成功したかを返す。 */
 async function run(action) {
   showError('');
-  main.inert = true; // 二重送信と、連続操作による表示の逆転を防ぐ
+  setBusy(true); // 二重送信と、連続操作による表示の逆転を防ぐ
   const succeeded = await attempt(action);
   await attempt(refresh);
-  main.inert = false;
+  setBusy(false);
   return succeeded;
 }
 

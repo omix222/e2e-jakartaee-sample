@@ -126,4 +126,31 @@ describe('TODOアプリ', () => {
     await expect(screen.getByRole('status')).toHaveText('未完了 1件 / 全1件');
     expect(posts.length).toBe(1);
   });
+
+  test('処理中は入力欄と一覧だけを操作不可にし、エラーと件数は対象にしない', async ({ browser, screen }) => {
+    // getByRole は inert の中も見つけるため、範囲に入っているかを直接調べる
+    const inertParts = () =>
+      browser.evaluate(() =>
+        ['#title', '#add-form button', '#todos', '#error', '#summary'].filter((selector) =>
+          document.querySelector(selector)?.closest('[inert]'),
+        ),
+      );
+    // 一覧の再取得を止めて、処理中の状態を保つ
+    let finish = () => {};
+    const held = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    await browser.route({ method: 'GET', url: '**/api/todos' }, async (route) => {
+      await held;
+      await route.continue();
+    });
+
+    await screen.getByRole('button', '追加').tap();
+    await expect(screen.getByRole('alert')).toHaveText('タイトルを入力してください');
+    expect(await inertParts()).toEqual(['#title', '#add-form button', '#todos']);
+
+    finish();
+    await expect(screen.getByLabel('新しいTODO')).toBeFocused();
+    expect(await inertParts()).toEqual([]);
+  });
 });

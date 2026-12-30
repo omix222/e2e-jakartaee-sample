@@ -50,7 +50,7 @@ sequenceDiagram
   participant R as TodoResource
   participant S as TodoService
   U->>V: チェックを付ける
-  V->>V: 画面を操作不可にする（inert）
+  V->>V: 入力欄と一覧を操作不可にする（inert）
   V->>R: PUT /api/todos/{id}
   R->>S: changeCompleted
   alt 成功
@@ -68,7 +68,7 @@ sequenceDiagram
 
 - 操作の成否にかかわらず一覧を取り直し、サーバーの状態に合わせます。
 - 更新と一覧の再取得の両方に失敗した場合は、チェックを元に戻します。
-- 処理中は `<main>` を `inert` にして、二重送信と表示の逆転を防ぎます。
+- 処理中は、入力欄と追加ボタンの行、一覧を `inert` にして、二重送信と表示の逆転を防ぎます。エラー欄と件数は、支援技術から隠れないよう対象に含めません。
 
 ## 画面
 
