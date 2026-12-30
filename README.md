@@ -9,7 +9,7 @@ Jakarta EE 10 の TODO アプリに対して、E2E テストツール [e2e](http
 
 ## 必要なもの
 
-- JDK 21 以上（25.0.2 で動作確認）。E2E テストは `JAVA_HOME`、SDKMAN の順に探します
+- JDK 21 以上（21 と 25.0.2 で動作確認）。E2E テストは `JAVA_HOME`、SDKMAN の順に探します
 - Maven 3.9
 - Node.js 24.8 以上
 
