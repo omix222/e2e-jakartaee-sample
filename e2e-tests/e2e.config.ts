@@ -19,6 +19,7 @@ export default {
         command: {
           executable: `${JAVA_HOME}/bin/java`,
           env: { JAVA_HOME },
+          inheritEnv: ['JAVA_TOOL_OPTIONS'], // カバレッジ計測用（docs/06-operations.md）
           args: ['-jar', '../todo-app/target/todo-app.jar'],
           startupTimeout: 120_000,
           log: '.e2e/logs/app.log',

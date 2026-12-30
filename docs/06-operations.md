@@ -33,6 +33,23 @@ java -jar todo-app/target/todo-app.jar
 - アプリを手動で起動しているときは、E2Eテストの前に止めてください。
 - Javaや画面のコードを変えたら、E2Eテストの前にビルドし直してください。テストはビルド済みのJARを使います。
 
+## カバレッジの測定
+
+JUnitとE2Eテストの記録を `todo-app/target/jacoco.exec` にため、合算して集計します。リポジトリのルートで、上から順に実行します。
+
+```bash
+# 1. JUnitを計測しながらビルドする
+(cd todo-app && mvn clean org.jacoco:jacoco-maven-plugin:0.8.14:prepare-agent package)
+
+# 2. E2Eテスト中のアプリを計測する
+(cd e2e-tests && JAVA_TOOL_OPTIONS="-javaagent:$HOME/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=$PWD/../todo-app/target/jacoco.exec,includes=com.example.*" npm test)
+
+# 3. 集計する
+(cd todo-app && mvn org.jacoco:jacoco-maven-plugin:0.8.14:report)
+```
+
+結果は `todo-app/target/site/jacoco/index.html` をブラウザーで開いて見ます。手順2を飛ばすと、JUnitだけの値になります。
+
 ## ログの場所
 
 | 内容 | 場所 |
