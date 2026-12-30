@@ -21,6 +21,19 @@ describe('REST APIのエラー処理', () => {
     }
   });
 
+  test('空や壊れたJSONの本文は400になる', async ({ request }) => {
+    const headers = { 'content-type': 'application/json' };
+    for (const body of ['', '{broken']) {
+      for (const response of [
+        await request.post(TODOS, { headers, body }),
+        await request.put(MISSING_TODO, { headers, body }),
+      ]) {
+        expect(response.status).toBe(400);
+        expect(await response.json()).toEqual({ error: 'リクエストの形式が正しくありません' });
+      }
+    }
+  });
+
   test('存在しないTODOの更新は404になる', async ({ request }) => {
     const response = await request.put(MISSING_TODO, { json: { completed: true } });
     expect(response.status).toBe(404);

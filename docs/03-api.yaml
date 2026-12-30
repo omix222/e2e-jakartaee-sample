@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: |
     実装（TodoResource.java）から書き起こした仕様。
-    不正なJSONや数値でないIDなど、フレームワークが返すエラーは未確認のため記載していない。
+    数値でないIDは404になる。値の型の違い（titleに数値、completedに文字列など）は、変換されて受け付けられることがある。
 servers:
   - url: http://localhost:9080/api
 paths:
@@ -82,7 +82,7 @@ paths:
 components:
   responses:
     InvalidInput:
-      description: 入力に誤りがある
+      description: 入力に誤りがある。本文が空、または壊れたJSONの場合を含む
       content:
         application/json:
           schema:

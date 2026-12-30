@@ -22,6 +22,7 @@ flowchart LR
 | `TodoService` | DB操作とトランザクションの境界 |
 | `Todo` | データとタイトルの検証規則 |
 | `InvalidTodoExceptionMapper` | 入力エラーを400のJSONに変換する |
+| `InvalidJsonInterceptor` | 読み取れないJSONの本文を入力エラーに変える |
 
 使用技術: Java 21、Jakarta EE 10（RESTful Web Services 3.1、CDI 4.0、Persistence 3.1、JSON Binding 3.0）、Open Liberty 25.0.0.12、H2 2.4.240、`e2e` 0.26.1。
 
@@ -87,6 +88,7 @@ E2Eテストもこれらのラベルと役割で要素を探すため、変更�
 | 状況 | API | 画面の表示 |
 | --- | --- | --- |
 | タイトルが空、または長すぎる | 400と `{"error": "..."}` | APIのメッセージ |
+| 本文が空、または壊れたJSON | 400と `{"error": "..."}` | 画面からは起きない |
 | 対象のTODOがない | 404 | 「通信に失敗しました（404）」 |
 | サーバーに接続できない | なし | ブラウザーの例外メッセージ |
 
